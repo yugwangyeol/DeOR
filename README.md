@@ -35,12 +35,10 @@ bash scripts/eval_deor_coco_voc.sh
 
 ## Evaluate DeOR-L reconstruction
 
-Prepare the COCO validation images and ground-truth mask caches as described in [dataset setup](docs/reproduction.md#datasets). The launcher uses the masks to score segmentation. It computes rFID and KID from the original and reconstructed images. Four GPUs evaluate the 5,000-image COCO validation split using the included DeOR-L 5k captions and ten diffusion steps. This launcher uses a cached-caption, sharded execution path. See [paper evaluation coverage](docs/reproduction.md#paper-evaluation-coverage) for sampling differences.
+Prepare the COCO validation images and ground-truth mask caches as described in [dataset setup](docs/reproduction.md#datasets). The launcher uses the masks to score segmentation. It computes rFID and KID from the original and reconstructed images. Four GPUs evaluate the 5,000-image COCO validation split using the included DeOR-L 5k captions and ten diffusion steps. This launcher uses a cached-caption, sharded execution path.
 
 ```bash
 RECON_METRIC_RESOLUTION=256 bash scripts/eval_deor_l_recon_4gpu_sharded.sh
 ```
 
 Set `RECON_METRIC_RESOLUTION=0` and a separate `OUTPUT_ROOT` for native 224px results. Use the merged JSON for rFID and KID.
-
-Scale-RAE and AURORA notices are in [licenses/](licenses/). The DeOR release license and public checkpoint URLs are pending author approval.

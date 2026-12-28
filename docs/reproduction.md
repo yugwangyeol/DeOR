@@ -75,9 +75,3 @@ python -m deor.eval.run_deor_external_editing --task replacement --replacement_m
 ```
 
 See `--help` for removal and replacement options, including predicted and oracle masks. The command above is a DeOR-B 5k usage example. Tables 20–21 use DeOR-L 10k with oracle target masks, on the 343-pair RORD validation subset and 1,000 COCO target–donor pairs respectively. Reproducing those comparisons also requires their exact input manifests, external baseline runs, and metric pipelines.
-
-## Paper evaluation coverage
-
-- The reconstruction launcher distributes the base seed 1234 across GPUs by giving each shard a separate seed. The paper specifies seed 1234 and describes generation with guidance 1.0. The current reconstruction entry point uses the inherited guidance default of 2.5, so its outputs warrant a protocol check before comparing with the reported values.
-- Table 13 uses the category-disjoint FSS-1000 split and OCID scene-level aggregation. Their paper-specific preparation, evaluation, and aggregation recipes are outside this draft.
-- Training-length comparisons, RefCOCO fine-tuning, loss ablations, and FixedQuery comparisons require their corresponding configurations and additional weights.
