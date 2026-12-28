@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python -m deor.eval.run_eval --help
 ```
 
-The RefCOCO E2E text selector uses a separate Python environment with `transformers==5.3.0`, PyTorch, Pillow, and NumPy. Set `SELECTOR_PYTHON` to its Python executable and `SELECTOR_MODEL` to a local snapshot of `Qwen/Qwen3-VL-4B-Instruct` at revision `ebb281ec70b05090aa6165b016eac8ec08e71b17`.
+The RefCOCO E2E text selector uses a separate Python environment with `transformers==5.3.0`, PyTorch, Pillow, and NumPy. Set `SELECTOR_PYTHON` to its Python executable and `SELECTOR_MODEL` to a local directory containing `Qwen/Qwen3-VL-4B-Instruct`.
 
 ## Checkpoints
 
@@ -35,16 +35,12 @@ bash scripts/eval_deor_coco_voc.sh
 
 ## Evaluate DeOR-L reconstruction
 
-Prepare the COCO images and masks as described in [Reproduction](docs/reproduction.md#datasets). Four GPUs evaluate the 5,000-image COCO validation split using the included DeOR-L 5k captions and ten diffusion steps. This launcher uses a cached-caption, sharded execution path. See [paper evaluation coverage](docs/reproduction.md#paper-evaluation-coverage) for sampling differences.
+Prepare the COCO validation images and ground-truth mask caches as described in [dataset setup](docs/reproduction.md#datasets). The launcher uses the masks to score segmentation. It computes rFID and KID from the original and reconstructed images. Four GPUs evaluate the 5,000-image COCO validation split using the included DeOR-L 5k captions and ten diffusion steps. This launcher uses a cached-caption, sharded execution path. See [paper evaluation coverage](docs/reproduction.md#paper-evaluation-coverage) for sampling differences.
 
 ```bash
 RECON_METRIC_RESOLUTION=256 bash scripts/eval_deor_l_recon_4gpu_sharded.sh
 ```
 
 Set `RECON_METRIC_RESOLUTION=0` and a separate `OUTPUT_ROOT` for native 224px results. Use the merged JSON for rFID and KID.
-
-## Reproduce experiments
-
-[Reproduction](docs/reproduction.md) covers training, RefCOCO, compositional generation, editing, and the scope of the evaluation code. The [manifest documentation](manifests/README.md) describes the 16,477-image training split and packaged normalization statistics.
 
 Scale-RAE and AURORA notices are in [licenses/](licenses/). The DeOR release license and public checkpoint URLs are pending author approval.
